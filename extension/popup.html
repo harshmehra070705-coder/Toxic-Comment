@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            width: 350px; padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f9fafb;
+        }
+        .header {
+            text-align: center; margin-bottom: 16px;
+        }
+        .header h1 { font-size: 18px; }
+        .header p { font-size: 12px; color: #6b7280; margin-top: 4px; }
+        .status {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 10px;
+            border-radius: 8px; margin-bottom: 16px;
+            font-size: 13px; font-weight: 600;
+        }
+        .status.online { background: #e6f4ea; color: #42b72a; }
+        .status.offline { background: #fdecea; color: #e74c3c; }
+        .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        .dot.green { background: #42b72a; }
+        .dot.red { background: #e74c3c; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+        .scan-btn {
+            width: 100%; padding: 12px;
+            background: #1877f2; color: white;
+            border: none; border-radius: 8px;
+            font-size: 14px; font-weight: 600;
+            cursor: pointer; margin-bottom: 12px;
+        }
+        .scan-btn:hover { background: #166fe5; }
+        .scan-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+        .stats {
+            display: grid; grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px; margin-bottom: 16px;
+        }
+        .stat-box {
+            text-align: center; padding: 10px;
+            background: white; border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .stat-num { font-size: 20px; font-weight: 700; display: block; }
+        .stat-num.green { color: #42b72a; }
+        .stat-num.red { color: #e74c3c; }
+        .stat-label { font-size: 10px; color: #9ca3af; text-transform: uppercase; }
+
+        .results { max-height: 250px; overflow-y: auto; }
+        .result-item {
+            display: flex; align-items: flex-start; gap: 8px;
+            padding: 8px; margin-bottom: 6px;
+            border-radius: 8px; font-size: 12px;
+        }
+        .result-item.safe { background: #e6f4ea; }
+        .result-item.toxic { background: #fdecea; }
+        .result-icon { font-size: 14px; flex-shrink: 0; }
+        .result-text { flex: 1; word-break: break-word; }
+        .result-meta { font-size: 10px; color: #6b7280; margin-top: 2px; }
+
+        .footer { text-align: center; font-size: 10px; color: #9ca3af; margin-top: 12px; }
+
+        .manual-section { margin-bottom: 16px; }
+        .manual-input {
+            width: 100%; padding: 8px 12px;
+            border: 2px solid #e5e7eb; border-radius: 8px;
+            font-size: 13px; outline: none; margin-bottom: 8px;
+            font-family: inherit;
+        }
+        .manual-input:focus { border-color: #1877f2; }
+        .manual-btn {
+            width: 100%; padding: 8px;
+            background: #374151; color: white;
+            border: none; border-radius: 8px;
+            font-size: 13px; cursor: pointer;
+        }
+        .manual-btn:hover { background: #1f2937; }
+        .manual-result {
+            margin-top: 8px; padding: 10px; border-radius: 8px;
+            font-size: 13px; display: none;
+        }
+        .manual-result.safe { background: #e6f4ea; color: #166534; display: block; }
+        .manual-result.toxic { background: #fdecea; color: #991b1b; display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ SafeGuard</h1>
+        <p>Comment Moderation for Social Media</p>
+    </div>
+
+    <div class="status" id="server-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Checking server...</span>
+    </div>
+
+    <!-- Manual check -->
+    <div class="manual-section">
+        <input type="text" class="manual-input" id="manual-input"
+               placeholder="Type or paste any comment to check..." />
+        <button class="manual-btn" id="manual-btn">🔍 Check This Comment</button>
+        <div id="manual-result"></div>
+    </div>
+
+    <!-- Scan page button -->
+    <button class="scan-btn" id="scan-btn">
+        🔍 Scan Comments on This Page
+    </button>
+
+    <div class="stats">
+        <div class="stat-box">
+            <span class="stat-num" id="total-count">0</span>
+            <span class="stat-label">Found</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-num green" id="safe-count">0</span>
+            <span class="stat-label">Safe</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-num red" id="toxic-count">0</span>
+            <span class="stat-label">Toxic</span>
+        </div>
+    </div>
+
+    <div class="results" id="results"></div>
+
+    <div class="footer">
+        <p>SafeGuard Comment Filter v1.0</p>
+        <p>Server: localhost:5000</p>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

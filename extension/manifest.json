@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "SafeGuard Comment Filter",
+    "version": "1.0",
+    "description": "Detects toxic comments on Instagram and Facebook",
+    "permissions": ["activeTab"],
+    "host_permissions": [
+        "https://www.instagram.com/*",
+        "https://www.facebook.com/*",
+        "http://localhost:5000/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "SafeGuard"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.instagram.com/*",
+                "https://www.facebook.com/*"
+            ],
+            "js": ["content.js"],
+            "css": ["content.css"]
+        }
+    ]
+}

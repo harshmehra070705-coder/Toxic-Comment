@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeGuard — Comment Moderation System</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">
+            <span class="logo-icon">🛡️</span>
+            <span class="logo-text">SafeGuard</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('feed')">🏠 Feed</button>
+            <button class="nav-tab" onclick="showTab('checker')">🔍 Comment Checker</button>
+        </div>
+        <div class="nav-icons">
+            <span class="nav-icon">🔔
+                <span class="notif-badge" id="notif-badge" style="display:none;">0</span>
+            </span>
+            <div class="nav-avatar">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="You" />
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="layout" id="feed-section">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar left-sidebar">
+        <div class="profile-card">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="Profile" class="profile-pic-large" />
+            <h3>Demo User</h3>
+            <p>@demo_profile</p>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active">🏠 Feed</a>
+            <a href="#" class="menu-item">👥 Friends</a>
+            <a href="#" class="menu-item">📷 Photos</a>
+            <a href="#" class="menu-item">🎥 Reels</a>
+            <a href="#" class="menu-item">💾 Saved</a>
+            <a href="#" class="menu-item">⚙️ Settings</a>
+        </div>
+        <div class="system-badge">
+            <span>🛡️</span>
+            <div>
+                <strong>Comment Filter</strong>
+                <small>Running</small>
+            </div>
+            <span class="pulse-dot"></span>
+        </div>
+    </aside>
+
+    <!-- MAIN FEED -->
+    <main class="feed">
+
+        <!-- POST 1 -->
+        <div class="post-card" data-post-id="1">
+            <div class="post-header">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=sarah" alt="Sarah" class="avatar" />
+                <div class="post-user-info">
+                    <span class="username">Sarah Johnson</span>
+                    <span class="post-time">2 hours ago · 🌍</span>
+                </div>
+                <button class="post-menu-btn">⋯</button>
+            </div>
+            <div class="post-text">
+                Just captured this amazing sunset at the beach! 🌅 Nature never fails to amaze me.
+            </div>
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop" alt="Beach" />
+            </div>
+            <div class="post-stats">
+                <span>❤️ 234 likes</span>
+                <span class="comment-count" data-post="1">💬 <span class="count-num">2</span> comments</span>
+            </div>
+            <div class="post-actions">
+                <button class="action-btn like-btn" onclick="toggleLike(this)">🤍 Like</button>
+                <button class="action-btn" onclick="focusComment(1)">💬 Comment</button>
+                <button class="action-btn">↗️ Share</button>
+            </div>
+            <div class="comments-section">
+                <div class="existing-comments" id="comments-1">
+                    <div class="comment-item">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mike" alt="" class="comment-avatar" />
+                        <div class="comment-body">
+                            <span class="comment-user">Mike Chen</span>
+                            <span class="comment-text">Absolutely breathtaking! Where is this?</span>
+                            <div class="comment-actions-small"><span>Like</span><span>Reply</span><span>2h</span></div>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=emily" alt="" class="comment-avatar" />
+                        <div class="comment-body">
+                            <span class="comment-user">Emily Rose</span>
+                            <span class="comment-text">So beautiful! I need to visit 😍</span>
+                            <div class="comment-actions-small"><span>Like</span><span>Reply</span><span>1h</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-input-wrapper">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="You" class="comment-avatar" />
+                    <form class="comment-form" onsubmit="submitComment(event, 1)">
+                        <input type="text" id="comment-input-1" placeholder="Write a comment..." class="comment-input" />
+                        <button type="submit" class="send-btn">➤</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST 2 -->
+        <div class="post-card" data-post-id="2">
+            <div class="post-header">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=alex" alt="Alex" class="avatar" />
+                <div class="post-user-info">
+                    <span class="username">Alex Kumar</span>
+                    <span class="post-time">4 hours ago · 🌍</span>
+                </div>
+                <button class="post-menu-btn">⋯</button>
+            </div>
+            <div class="post-text">
+                Just finished my first coding project! 🎉 Hard work pays off. #Coding #Developer
+            </div>
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop" alt="Coding" />
+            </div>
+            <div class="post-stats">
+                <span>❤️ 189 likes</span>
+                <span class="comment-count" data-post="2">💬 <span class="count-num">1</span> comments</span>
+            </div>
+            <div class="post-actions">
+                <button class="action-btn like-btn" onclick="toggleLike(this)">🤍 Like</button>
+                <button class="action-btn" onclick="focusComment(2)">💬 Comment</button>
+                <button class="action-btn">↗️ Share</button>
+            </div>
+            <div class="comments-section">
+                <div class="existing-comments" id="comments-2">
+                    <div class="comment-item">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=priya" alt="" class="comment-avatar" />
+                        <div class="comment-body">
+                            <span class="comment-user">Priya Sharma</span>
+                            <span class="comment-text">This is so cool! What did you build?</span>
+                            <div class="comment-actions-small"><span>Like</span><span>Reply</span><span>3h</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-input-wrapper">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="You" class="comment-avatar" />
+                    <form class="comment-form" onsubmit="submitComment(event, 2)">
+                        <input type="text" id="comment-input-2" placeholder="Write a comment..." class="comment-input" />
+                        <button type="submit" class="send-btn">➤</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST 3 -->
+        <div class="post-card" data-post-id="3">
+            <div class="post-header">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=rahul" alt="Rahul" class="avatar" />
+                <div class="post-user-info">
+                    <span class="username">Rahul Verma</span>
+                    <span class="post-time">6 hours ago · 🌍</span>
+                </div>
+                <button class="post-menu-btn">⋯</button>
+            </div>
+            <div class="post-text">
+                Made butter chicken from scratch today! 🍗 Mom's recipe finally mastered 😄
+            </div>
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&h=400&fit=crop" alt="Food" />
+            </div>
+            <div class="post-stats">
+                <span>❤️ 312 likes</span>
+                <span class="comment-count" data-post="3">💬 <span class="count-num">1</span> comments</span>
+            </div>
+            <div class="post-actions">
+                <button class="action-btn like-btn" onclick="toggleLike(this)">🤍 Like</button>
+                <button class="action-btn" onclick="focusComment(3)">💬 Comment</button>
+                <button class="action-btn">↗️ Share</button>
+            </div>
+            <div class="comments-section">
+                <div class="existing-comments" id="comments-3">
+                    <div class="comment-item">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=neha" alt="" class="comment-avatar" />
+                        <div class="comment-body">
+                            <span class="comment-user">Neha Patel</span>
+                            <span class="comment-text">Looks delicious! Share the recipe 🙏</span>
+                            <div class="comment-actions-small"><span>Like</span><span>Reply</span><span>5h</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-input-wrapper">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="You" class="comment-avatar" />
+                    <form class="comment-form" onsubmit="submitComment(event, 3)">
+                        <input type="text" id="comment-input-3" placeholder="Write a comment..." class="comment-input" />
+                        <button type="submit" class="send-btn">➤</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST 4 -->
+        <div class="post-card" data-post-id="4">
+            <div class="post-header">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=jessica" alt="Jessica" class="avatar" />
+                <div class="post-user-info">
+                    <span class="username">Jessica Williams</span>
+                    <span class="post-time">8 hours ago · 🌍</span>
+                </div>
+                <button class="post-menu-btn">⋯</button>
+            </div>
+            <div class="post-text">
+                6 months of gym consistency! 💪 From 5 pushups to 50. Never give up! #Fitness #Motivation
+            </div>
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop" alt="Gym" />
+            </div>
+            <div class="post-stats">
+                <span>❤️ 567 likes</span>
+                <span class="comment-count" data-post="4">💬 <span class="count-num">1</span> comments</span>
+            </div>
+            <div class="post-actions">
+                <button class="action-btn like-btn" onclick="toggleLike(this)">🤍 Like</button>
+                <button class="action-btn" onclick="focusComment(4)">💬 Comment</button>
+                <button class="action-btn">↗️ Share</button>
+            </div>
+            <div class="comments-section">
+                <div class="existing-comments" id="comments-4">
+                    <div class="comment-item">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=david" alt="" class="comment-avatar" />
+                        <div class="comment-body">
+                            <span class="comment-user">David Park</span>
+                            <span class="comment-text">Amazing transformation! So inspiring 🔥</span>
+                            <div class="comment-actions-small"><span>Like</span><span>Reply</span><span>7h</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-input-wrapper">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="You" class="comment-avatar" />
+                    <form class="comment-form" onsubmit="submitComment(event, 4)">
+                        <input type="text" id="comment-input-4" placeholder="Write a comment..." class="comment-input" />
+                        <button type="submit" class="send-btn">➤</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar right-sidebar">
+        <div class="shield-card">
+            <h3>🛡️ Moderation Status</h3>
+            <div class="shield-status active">
+                <span class="pulse-dot-large"></span>
+                <span>FILTER ACTIVE</span>
+            </div>
+            <div class="shield-stats">
+                <div class="shield-stat">
+                    <span class="shield-num" id="shield-total">0</span>
+                    <span>Scanned</span>
+                </div>
+                <div class="shield-stat">
+                    <span class="shield-num safe" id="shield-safe">0</span>
+                    <span>Approved</span>
+                </div>
+                <div class="shield-stat">
+                    <span class="shield-num danger" id="shield-blocked">0</span>
+                    <span>Blocked</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mod-log-card">
+            <h3>📋 Moderation Log</h3>
+            <div id="mod-log">
+                <p class="empty-log">No comments moderated yet</p>
+            </div>
+        </div>
+
+        <div class="suggestions-card">
+            <h3>People You May Know</h3>
+            <div class="suggestion-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=john" alt="" class="suggestion-avatar" />
+                <div class="suggestion-info">
+                    <span class="suggestion-name">John Doe</span>
+                    <span class="suggestion-mutual">4 mutual friends</span>
+                </div>
+                <button class="follow-btn">Follow</button>
+            </div>
+            <div class="suggestion-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=lisa" alt="" class="suggestion-avatar" />
+                <div class="suggestion-info">
+                    <span class="suggestion-name">Lisa Wang</span>
+                    <span class="suggestion-mutual">2 mutual friends</span>
+                </div>
+                <button class="follow-btn">Follow</button>
+            </div>
+            <div class="suggestion-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=amit" alt="" class="suggestion-avatar" />
+                <div class="suggestion-info">
+                    <span class="suggestion-name">Amit Singh</span>
+                    <span class="suggestion-mutual">7 mutual friends</span>
+                </div>
+                <button class="follow-btn">Follow</button>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <p>🛡️ SafeGuard</p>
+            <p>Comment Moderation System</p>
+            <p>© 2025</p>
+        </div>
+    </aside>
+</div>
+
+<!-- COMMENT CHECKER SECTION (hidden by default) -->
+<div class="checker-section" id="checker-section" style="display:none;">
+    <div class="checker-container">
+        <div class="checker-header">
+            <h2>🔍 Real Comment Checker</h2>
+            <p>Paste any comment from Instagram, Facebook, YouTube — check if it is toxic</p>
+        </div>
+
+        <!-- Single comment check -->
+        <div class="checker-card">
+            <h3>Check Single Comment</h3>
+            <form id="single-check-form">
+                <textarea id="single-comment" placeholder="Paste any comment here..." rows="3"></textarea>
+                <button type="submit" class="check-btn">🔍 Check Comment</button>
+            </form>
+            <div id="single-result" style="display:none;"></div>
+        </div>
+
+        <!-- Bulk check -->
+        <div class="checker-card">
+            <h3>Check Multiple Comments (Bulk)</h3>
+            <p class="checker-hint">Paste multiple comments — one per line</p>
+            <form id="bulk-check-form">
+                <textarea id="bulk-comments" placeholder="Comment 1&#10;Comment 2&#10;Comment 3&#10;..." rows="6"></textarea>
+                <button type="submit" class="check-btn">🔍 Check All Comments</button>
+            </form>
+            <div id="bulk-results"></div>
+        </div>
+
+        <!-- Sample real comments -->
+        <div class="checker-card">
+            <h3>📋 Try These Real-World Examples</h3>
+            <div class="sample-comments">
+                <button class="sample-btn safe-sample" onclick="trySample(this)">Great content, keep posting! 👍</button>
+                <button class="sample-btn safe-sample" onclick="trySample(this)">This made my day, thank you!</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">You are such an idiot</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">Nobody cares about your stupid post</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">tu chutiya hai bc</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">saale kamina gandu</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">Go back to your country</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">shut the fuck up loser</button>
+                <button class="sample-btn safe-sample" onclick="trySample(this)">I respectfully disagree with this</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">madarchod sale nikal yahan se</button>
+                <button class="sample-btn safe-sample" onclick="trySample(this)">Can you share more details?</button>
+                <button class="sample-btn toxic-sample" onclick="trySample(this)">you are a disgusting human being</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TOXIC POPUP MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="toxic-modal">
+        <div class="modal-icon">🚫</div>
+        <h2 id="modal-title">Comment Blocked</h2>
+        <p id="modal-message">This comment violates community guidelines</p>
+        <div class="modal-details">
+            <div class="modal-detail-row">
+                <span>Category:</span>
+                <span class="modal-badge" id="modal-category">toxic</span>
+            </div>
+            <div class="modal-detail-row">
+                <span>Confidence:</span>
+                <span id="modal-confidence">95%</span>
+            </div>
+            <div class="modal-detail-row" id="modal-badwords-row" style="display:none;">
+                <span>Flagged words:</span>
+                <span id="modal-badwords" class="flagged-words"></span>
+            </div>
+        </div>
+        <div class="modal-probabilities" id="modal-probs"></div>
+        <div class="modal-actions">
+            <button class="modal-btn primary" onclick="closeModal()">I Understand</button>
+        </div>
+        <p class="modal-footer-text">This comment was detected by our moderation system</p>
+    </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div class="toast" id="success-toast">
+    <span class="toast-icon">✅</span>
+    <span class="toast-text">Comment posted successfully!</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

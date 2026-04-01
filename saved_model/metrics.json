@@ -1,0 +1,21 @@
+{
+  "best_model": "Naive Bayes",
+  "logistic_regression": {
+    "accuracy": 0.961,
+    "precision": 0.9623,
+    "recall": 0.961,
+    "f1_score": 0.9608
+  },
+  "naive_bayes": {
+    "accuracy": 0.974,
+    "precision": 0.9745,
+    "recall": 0.974,
+    "f1_score": 0.9737
+  },
+  "lr_cv_mean": 0.9636363636363636,
+  "nb_cv_mean": 0.9675324675324676,
+  "dataset_size": 770,
+  "train_size": 616,
+  "test_size": 154,
+  "vocab_size": 1602
+}
